@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Help &amp; Guidance | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">PATIENT SUPPORT</span>
+    <h1>Help and Screening Guidance</h1>
+    <p class="muted">Best practices for consistent digital screening and understanding your results.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'exam_start' %}">Start Examination</a>
+</section>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">PREPARATION CHECKLIST</span>
+    <h2>Before You Screen</h2>
+    <ul style="padding-left:18px;line-height:1.8;color:var(--ink-soft);">
+      <li>Set browser zoom to 100% and disable night-light or blue-light filters during color screening.</li>
+      <li>Use a bright, evenly lit room without direct screen glare.</li>
+      <li>Calibrate using a standard 85.6 mm payment/ID card against your monitor.</li>
+      <li>Keep your eyes at the exact measured viewing distance without leaning forward.</li>
+      <li>Cover the non-tested eye gently with your palm—never press on the eyeball.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">URGENT WARNING SIGNS</span>
+    <h2>When Not to Screen Online</h2>
+    <p class="muted">Seek immediate in-person care from an ophthalmologist, optometrist, or emergency clinic if you experience sudden vision loss, severe eye pain, new flashes of light, sudden shower of floaters, or eye trauma/chemical exposure.</p>
+    <a class="btn btn-outline mt-2" href="{% url 'medical_disclaimer' %}">Read Full Medical Disclaimer</a>
+  </section>
+</div>
+{% endblock %}

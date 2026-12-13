@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Patient Profile | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">PATIENT ACCOUNT</span>
+    <h1>Patient Profile</h1>
+    <p class="muted">Manage your demographic screening context and corrective lens information.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{% url 'profile_edit' %}">Edit Profile</a>
+    <a class="btn btn-outline" href="{% url 'account_settings' %}">Account Settings</a>
+  </div>
+</section>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">PERSONAL &amp; LENS PROFILE</span>
+    <h2>{{ user.get_full_name|default:user.username }}</h2>
+    <div class="table-wrap mt-3">
+      <table class="data-table">
+        <tbody>
+          <tr><th>Username</th><td>{{ user.username }}</td></tr>
+          <tr><th>Email</th><td>{{ user.email|default:"Not set" }}</td></tr>
+          <tr><th>Date of Birth</th><td>{{ profile.date_of_birth|default:"Not provided" }}</td></tr>
+          <tr><th>Corrective Lenses</th><td>{{ profile.get_lens_type_display }}</td></tr>
+          <tr><th>Last Clinical Exam</th><td>{{ profile.get_last_eye_exam_period_display }}</td></tr>
+          <tr><th>Preferred Distance</th><td>{{ profile.preferred_distance_m|floatformat:1 }} m</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">QUICK PROFILE UPDATE</span>
+    <h2>Update Contact Details</h2>
+    <form method="post" class="mt-3">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field"><label for="{{ form.first_name.id_for_label }}">First name</label>{{ form.first_name }}</div>
+        <div class="field"><label for="{{ form.last_name.id_for_label }}">Last name</label>{{ form.last_name }}</div>
+        <div class="field full"><label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}{{ form.email.errors }}</div>
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Save changes</button>
+    </form>
+    <div class="sidebar-divider mt-4"></div>
+    <p class="muted small">Completed Examinations: <strong>{{ total_exams }}</strong> | Distance Acuity Records: <strong>{{ total_records }}</strong></p>
+    <a class="btn btn-outline btn-sm mt-2" href="{% url 'password_change' %}">Change password</a>
+  </section>
+</div>
+{% endblock %}

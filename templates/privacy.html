@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">DATA PROTECTION &amp; PRIVACY</span>
+    <h1>Privacy and your data</h1>
+    <p class="muted">How EyePowerTracker collects, protects, and lets you control your screening records.</p>
+  </div>
+</section>
+
+<div class="panel">
+  <h2>Data Minimization &amp; Patient Control</h2>
+  <ul style="padding-left:20px;line-height:1.8;color:var(--ink-soft);">
+    <li>Guest quick-screening results stay only in your temporary browser session and are not saved to the database unless you register or sign in and choose to save them.</li>
+    <li>For signed-in patients, we store only the information needed for longitudinal screening: examination dates, calibration settings, right/left screening outputs, module responses, and optional profile details.</li>
+    <li>All screening records and examination reports are strictly isolated to your authenticated account. Other users cannot view, export, or delete your records.</li>
+    <li>You can export your distance screening history to CSV, download individual PDF reports, delete specific records, or permanently delete your account below.</li>
+  </ul>
+  {% if privacy_notes %}
+    <div class="panel-soft mt-3">{{ privacy_notes|linebreaks }}</div>
+  {% endif %}
+</div>
+
+{% if user.is_authenticated %}
+<section class="panel mt-4" style="border-color:#f2c6c6;">
+  <span class="eyebrow" style="color:var(--danger-fg);">ACCOUNT DELETION</span>
+  <h2>Delete my account and all records</h2>
+  <p class="muted">Deleting your account permanently removes your profile, examination sessions, screening results, and reports. This action cannot be undone.</p>
+  {% if error %}
+    <div class="notice notice-warning">Please type <strong>DELETE</strong> exactly in the confirmation box to permanently delete your account.</div>
+  {% endif %}
+  <form method="post" action="{% url 'delete_account' %}" class="history-toolbar" style="margin-bottom:0;">
+    {% csrf_token %}
+    <input name="confirm" class="search-input" placeholder="Type DELETE to confirm" autocomplete="off" aria-label="Type DELETE to confirm account deletion">
+    <button type="submit" class="btn btn-danger">Permanently Delete Account</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

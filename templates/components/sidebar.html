@@ -1,0 +1,21 @@
+<aside class="portal-sidebar" aria-label="Patient portal navigation">
+  <div class="sidebar-profile">
+    <div class="avatar-circle">{{ user.username|slice:":1"|upper }}</div>
+    <div style="min-width:0;">
+      <strong style="display:block;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ user.get_full_name|default:user.username }}</strong>
+      <small class="muted" style="font-size:0.75rem;">Patient Portal</small>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{% url 'exam_start' %}" class="{% if 'exam_' in request.resolver_match.url_name %}active{% endif %}">Start New Examination</a>
+    <a href="{% url 'history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">Screening History</a>
+    <div class="sidebar-divider"></div>
+    <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_edit' %}active{% endif %}">Patient Profile</a>
+    <a href="{% url 'account_settings' %}" class="{% if request.resolver_match.url_name == 'account_settings' %}active{% endif %}">Account Settings</a>
+    <a href="{% url 'password_change' %}" class="{% if request.resolver_match.url_name == 'password_change' %}active{% endif %}">Change Password</a>
+    <div class="sidebar-divider"></div>
+    <a href="{% url 'help_guidance' %}" class="{% if request.resolver_match.url_name == 'help_guidance' %}active{% endif %}">Help &amp; Guidance</a>
+    <a href="{% url 'medical_disclaimer' %}">Medical Disclaimer</a>
+  </nav>
+</aside>

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Detailed Examination Report | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">CLINICAL REPORT &middot; {{ report.report_number }}</span>
+    <h1>Detailed Examination Report</h1>
+    <p class="muted">Exam ID {{ session.exam_code }} &middot; {{ session.started_at|date:"d F Y, H:i" }}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-outline" href="{% url 'exam_report_preview' session.pk %}">PDF Preview</a>
+    <a class="btn btn-primary" href="{% url 'exam_report_pdf' session.pk %}">Download PDF</a>
+  </div>
+</section>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">PATIENT &amp; CALIBRATION</span>
+    <h2>Session Metadata</h2>
+    <p class="small"><strong>Patient:</strong> {{ session.patient_name|default:user.username }}</p>
+    <p class="small"><strong>Age:</strong> {{ session.age|default:"Not specified" }}</p>
+    <p class="small"><strong>Corrective Lenses Worn:</strong> {% if session.uses_glasses %}Yes{% else %}No{% endif %}</p>
+    {% if calibration %}
+      <p class="small"><strong>Calibration:</strong> {{ calibration.get_calibration_status_display }} ({{ calibration.distance_m|floatformat:2 }} m, {{ calibration.px_per_mm|floatformat:2 }} px/mm)</p>
+    {% else %}
+      <p class="small"><strong>Calibration:</strong> Not assessed</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">FOLLOW-UP GUIDANCE</span>
+    <h2>{{ report.get_overall_recommendation_display }}</h2>
+    {% for r in recommendations %}
+      <p class="result-note">{{ r }}</p>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="panel mt-4">
+  <span class="eyebrow">DETAILED MODULE OUTCOMES</span>
+  <h2>Module-by-Module Findings</h2>
+  <div class="table-wrap mt-2">
+    <table class="data-table">
+      <tbody>
+        <tr><th>Distance Visual Acuity</th><td>{% if va %}OD: {{ va.right_label }} | OS: {{ va.left_label }} ({{ va.get_chart_mode_display }}){% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Near Vision Screening</th><td>{% if near %}{{ near.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Color Vision Screening</th><td>{% if color %}{{ color.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Astigmatism Screening</th><td>{% if astig %}{{ astig.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Eye Alignment Screening</th><td>{% if alignment %}{{ alignment.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Eye Movement Screening</th><td>{% if movement %}{{ movement.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+        <tr><th>Symptom Assessment</th><td>{% if symptoms %}{{ symptoms.summary_text }}{% else %}Not assessed{% endif %}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

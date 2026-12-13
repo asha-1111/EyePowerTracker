@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Eye Alignment Screening | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 09 / {{ session.exam_code }}</span>
+    <h1>Eye Alignment Screening</h1>
+    <p class="muted">Guided cover/uncover self-check or partner-assisted observation.</p>
+  </div>
+</section>
+
+<div class="notice notice-warning">
+  <strong>Limitation:</strong> Reliable clinical cover/uncover and prism alignment testing requires trained observation by an eye-care professional.
+</div>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">GUIDED INSTRUCTIONS</span>
+    <h2>How to Perform the Cover/Uncover Check</h2>
+    <ol style="padding-left:18px;line-height:1.8;color:var(--ink-soft);">
+      <li>Focus steadily with both eyes on the teal fixation dot below at eye level.</li>
+      <li>Cover your <strong>right eye</strong> for 3 seconds, then uncover it and notice whether the eye appears to jump/refocus or if the image shifts.</li>
+      <li>Repeat by covering your <strong>left eye</strong> for 3 seconds and uncovering it.</li>
+      <li>Note any double vision (diplopia) before, during, or after uncovering.</li>
+    </ol>
+    <div class="panel-soft mt-3" style="text-align:center;">
+      <div style="width:20px;height:20px;border-radius:50%;background:var(--teal);margin:14px auto;"></div>
+      <small class="muted">Fixation target — look steadily here</small>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">ALIGNMENT OBSERVATIONS</span>
+    <h2>Record Findings</h2>
+    <form method="post" class="mt-3">
+      {% csrf_token %}
+      <div class="field mb-3">
+        <label for="{{ form.right_cover_shift.id_for_label }}">Right Eye Cover/Uncover Observation</label>
+        {{ form.right_cover_shift }}
+      </div>
+      <div class="field mb-3">
+        <label for="{{ form.left_cover_shift.id_for_label }}">Left Eye Cover/Uncover Observation</label>
+        {{ form.left_cover_shift }}
+      </div>
+      <label class="check-row mb-3">
+        {{ form.diplopia_reported }}
+        <span>I experienced double vision (seeing two images) during this check.</span>
+      </label>
+      <div class="field mb-3">
+        <label for="{{ form.notes.id_for_label }}">Additional Notes (optional)</label>
+        {{ form.notes }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100">Save Alignment &amp; Continue &#8594;</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

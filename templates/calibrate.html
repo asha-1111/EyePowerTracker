@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Calibrate Screen | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 01 / SETUP</span>
+    <h1>Calibrate your screen</h1>
+    <p class="muted">Accurate physical screen sizing helps display optotypes consistently.</p>
+  </div>
+  <span class="step-pill">1 of 3</span>
+</section>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">CARD CALIBRATION</span>
+    <h2>Match the reference width</h2>
+    <p class="muted">Place a standard bank or ID card (85.6 mm wide) against the screen and drag the slider until the widths match.</p>
+    <div class="calibration-demo">
+      <div class="card-reference" id="referenceCard" style="width:280px">
+        <span>REFERENCE CARD</span>
+        <strong>85.6 mm</strong>
+      </div>
+    </div>
+    <label class="field-label" for="scale">Adjust reference width</label>
+    <input id="scale" type="range" min="180" max="420" value="280" class="range-control">
+    <div class="range-labels"><span>Smaller</span><span>Larger</span></div>
+    <p class="muted small mt-2">Browser zoom should be 100%. Estimated density: <strong id="pxPreview">3.27</strong> px/mm.</p>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">VIEWING DISTANCE</span>
+    <h2>Set your distance</h2>
+    <p class="muted">Measure from your eyes to the screen and maintain the same distance during both eye tests.</p>
+    <div class="distance-value"><strong id="distValue">2.0</strong><span>metres</span></div>
+    <input id="distance" type="range" min="0.5" max="6" step="0.1" value="2" class="range-control">
+    <div class="range-labels"><span>0.5 m</span><span>6.0 m</span></div>
+
+    <div class="notice notice-info mt-3 small">
+      Browser-based calibration is approximate and depends on display scaling and zoom level.
+    </div>
+
+    <form method="get" action="{% url 'test' %}" id="calForm">
+      <input type="hidden" name="px" id="px" value="3.27">
+      <input type="hidden" name="dist" id="dist" value="2">
+      <input type="hidden" name="cal" value="1">
+      <button type="submit" class="btn btn-primary btn-lg w-100">Continue to test &#8594;</button>
+    </form>
+  </section>
+</div>
+
+{% if setup_notes %}
+  <div class="panel mt-4">{{ setup_notes|linebreaks }}</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+const scale = document.getElementById('scale');
+const distance = document.getElementById('distance');
+function update() {
+  const pxVal = (scale.value / 85.6).toFixed(2);
+  document.getElementById('px').value = pxVal;
+  document.getElementById('pxPreview').textContent = pxVal;
+  document.getElementById('referenceCard').style.width = scale.value + 'px';
+  document.getElementById('referenceCard').style.height = (scale.value / 1.586) + 'px';
+  document.getElementById('dist').value = distance.value;
+  document.getElementById('distValue').textContent = Number(distance.value).toFixed(1);
+}
+scale.addEventListener('input', update);
+distance.addEventListener('input', update);
+update();
+</script>
+{% endblock %}

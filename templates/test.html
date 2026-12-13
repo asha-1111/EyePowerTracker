@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Test Preparation | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 02 / PREPARATION</span>
+    <h1>Ready for your screening?</h1>
+    <p class="muted">Review the instructions before starting your monocular screening.</p>
+  </div>
+  <span class="step-pill">2 of 3</span>
+</section>
+
+{% if undrawable %}
+<div class="notice notice-warning">
+  <strong>Screen Resolution Notice:</strong> At {{ dist|floatformat:1 }} m on this calibrated screen, the finest lines (<strong>{{ undrawable_labels }}</strong>) are too small to draw accurately and will not be tested. Sit further away to test finer lines.
+</div>
+{% endif %}
+
+<div class="panel instruction-panel">
+  <div class="instruction-number">01</div><div><h3>Use a well-lit room</h3><p class="muted">Avoid glare and reflections on your screen.</p></div>
+  <div class="instruction-number">02</div><div><h3>Keep your distance</h3><p class="muted">Stay approximately {{ dist|floatformat:1 }} metres away from the screen.</p></div>
+  <div class="instruction-number">03</div><div><h3>Cover one eye at a time</h3><p class="muted">Do not press on your eye. Test with your usual glasses if selected below.</p></div>
+  <div class="instruction-number">04</div><div><h3>Identify the symbol</h3><p class="muted">Select the Tumbling E direction or Sloan-set bitmap letter shown on screen.</p></div>
+</div>
+
+<div class="panel mt-4">
+  <form method="post" action="{% url 'test_start' %}">
+    {% csrf_token %}
+    <input type="hidden" name="px" value="{{ px }}">
+    <input type="hidden" name="dist" value="{{ dist }}">
+    <input type="hidden" name="cal" value="{% if calibrated %}1{% else %}0{% endif %}">
+    <div class="field mb-3" style="max-width:320px;">
+      <label for="modeSelect">Chart Type</label>
+      <select id="modeSelect" name="mode">
+        <option value="tumbling_e">Tumbling E Chart (Directional)</option>
+        <option value="snellen">Sloan Letter Set (10 letters; digital approximation)</option>
+      </select>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" name="glasses" value="1">
+      <span>I will wear my usual glasses during this screening.</span>
+    </label>
+    <button type="submit" class="btn btn-primary btn-lg mt-3">Start eye screening &#8594;</button>
+  </form>
+</div>
+{% endblock %}

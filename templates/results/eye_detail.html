@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}{{ eye_name }} Results | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">MONOCULAR BREAKDOWN &middot; {{ session.exam_code }}</span>
+    <h1>{{ eye_name }} Screening Results</h1>
+    <p class="muted">Focused view of screening observations recorded for your {{ eye_side }} eye.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-outline" href="{% url 'exam_summary' session.pk %}">Examination Summary</a>
+    <a class="btn btn-primary" href="{% url next_url_name session.pk %}">{{ next_label }} &#8594;</a>
+  </div>
+</section>
+
+<div class="result-card {% if eye_side == 'left' %}result-accent{% endif %}">
+  <span class="result-eye">{{ eye_name|upper }}</span>
+  <strong>{{ acuity_label }}</strong>
+  <small>Distance Visual Acuity Screening</small>
+  <p>{{ acuity_explain }}</p>
+</div>
+
+<div class="cards-3 mt-4">
+  <article class="panel">
+    <span class="eyebrow">NEAR VISION</span>
+    <h3>{{ near_level }}</h3>
+    <p class="muted small">Near reading screening at calibrated reading distance.</p>
+  </article>
+  <article class="panel">
+    <span class="eyebrow">ASTIGMATISM FAN</span>
+    <h3>{% if astig_uniform == True %}Uniform{% elif astig_uniform == False %}Uneven ({{ astig_axis|default:"noted" }}){% else %}Not assessed{% endif %}</h3>
+    <p class="muted small">Not a refraction test; does not determine CYL or Axis.</p>
+  </article>
+  <article class="panel">
+    <span class="eyebrow">COVER ALIGNMENT</span>
+    <h3>{{ alignment_shift }}</h3>
+    <p class="muted small">Self-observed cover/uncover alignment check.</p>
+  </article>
+</div>
+
+{% if eye_rows %}
+<section class="panel mt-4">
+  <span class="eyebrow">CHART LINE BREAKDOWN</span>
+  <h2>{{ eye_name }} Acuity Responses</h2>
+  <div class="table-wrap mt-2">
+    <table class="data-table">
+      <thead><tr><th>Line</th><th>Correct Answers</th><th>Threshold (3/5)</th></tr></thead>
+      <tbody>
+        {% for row in eye_rows %}
+        <tr>
+          <td><strong>6/{{ row.den }}</strong></td>
+          <td>{{ row.correct }} / 5</td>
+          <td>{% if row.correct >= 3 %}<span class="badge badge-good">Passed</span>{% else %}<span class="badge badge-warn">Below threshold</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

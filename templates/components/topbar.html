@@ -1,0 +1,56 @@
+{% load static %}
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </span>
+      <span>EyePower<span class="brand-light">Tracker</span></span>
+    </a>
+
+    <button class="mobile-menu" id="menuToggle" type="button" aria-label="Toggle navigation">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Overview</a>
+      <a href="{% url 'how_it_works' %}" class="{% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}">How It Works</a>
+      <a href="{% url 'screening_overview' %}" class="{% if request.resolver_match.url_name == 'screening_overview' %}active{% endif %}">Screenings</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{% url 'exam_start' %}" class="{% if 'exam_' in request.resolver_match.url_name %}active{% endif %}">New Exam</a>
+        <a href="{% url 'history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">History</a>
+      {% else %}
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Help</a>
+      {% endif %}
+      <a href="{% url 'privacy' %}" class="{% if request.resolver_match.url_name == 'privacy' %}active{% endif %}">Privacy</a>
+    </nav>
+
+    <div class="nav-actions">
+      {% if user.is_authenticated %}
+        <span class="user-chip">{{ user.get_full_name|default:user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline btn-sm">Log out</button>
+        </form>
+      {% else %}
+        <a class="btn btn-ghost btn-sm" href="{% url 'login' %}">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Create account</a>
+      {% endif %}
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Near Vision Test | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 06 / {{ session.exam_code }}</span>
+    <h1>Near Vision Screening</h1>
+    <p class="muted">Hold or sit 40 cm from your screen. Test one eye at a time, then select the smallest print you can read comfortably.</p>
+  </div>
+</section>
+
+<div class="notice notice-info">
+  <strong>Calibration &amp; Rendering Notice:</strong> Screen size, viewing distance, browser font smoothing, and display pixel density ({{ px_per_mm|floatformat:2 }} px/mm) affect digital near-reading text.
+</div>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">NEAR READING CHART</span>
+    <h2>Calibrated Print Sizes</h2>
+    <div class="notice notice-info mb-3">
+      Text sizes are rendered from the saved screen calibration ({{ px_per_mm|floatformat:2 }} CSS px/mm).
+      Keep browser zoom at 100%, use this same device, and hold the screen at the measured viewing distance.
+    </div>
+    <div id="nearChartContainer" data-px-per-mm="{{ px_per_mm }}" style="display:grid;gap:12px;">
+      {% for lvl in near_levels %}
+      <div class="panel-soft">
+        <div class="small muted"><strong>{{ lvl.label }}</strong></div>
+        <p class="near-sample" data-base-pt="{{ lvl.pt }}" style="margin:6px 0 0;color:var(--ink);">{{ lvl.sample }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="panel-soft mt-3">
+      <span class="eyebrow">VERIFICATION LINES (COVER ONE EYE EACH)</span>
+      <p class="small"><strong>Right Eye (cover left):</strong> <span style="font-size:10pt;font-weight:700;">{{ verification.right.prompt }}</span></p>
+      <p class="small" style="margin:0;"><strong>Left Eye (cover right):</strong> <span style="font-size:10pt;font-weight:700;">{{ verification.left.prompt }}</span></p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">RECORD NEAR OBSERVATIONS</span>
+    <h2>Enter Reading Thresholds</h2>
+    <form method="post" class="mt-3">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field full">
+          <label for="{{ form.viewing_distance_cm.id_for_label }}">Viewing Distance (cm, recommended 40 cm)</label>
+          {{ form.viewing_distance_cm }}{{ form.viewing_distance_cm.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ form.right_eye_level.id_for_label }}">Right Eye Smallest Clear Print</label>
+          {{ form.right_eye_level }}{{ form.right_eye_level.errors }}
+        </div>
+        <div class="field">
+          <label for="{{ form.left_eye_level.id_for_label }}">Left Eye Smallest Clear Print</label>
+          {{ form.left_eye_level }}{{ form.left_eye_level.errors }}
+        </div>
+        <div class="field full">
+          <label for="{{ form.both_eyes_level.id_for_label }}">Both Eyes Together (optional)</label>
+          {{ form.both_eyes_level }}
+        </div>
+        <div class="field">
+          <label for="{{ form.right_verification_answer.id_for_label }}">Right-Eye Verification Number</label>
+          {{ form.right_verification_answer }}
+        </div>
+        <div class="field">
+          <label for="{{ form.left_verification_answer.id_for_label }}">Left-Eye Verification Number</label>
+          {{ form.left_verification_answer }}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">Save Near Vision &amp; Continue &#8594;</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const chart = document.getElementById('nearChartContainer');
+  if (!chart) return;
+
+  // CSS point = 1/72 inch. Convert the intended point size to mm,
+  // then use the measured CSS-pixels-per-mm from the device calibration.
+  const pxPerMm = Number.parseFloat(chart.dataset.pxPerMm);
+  if (!Number.isFinite(pxPerMm) || pxPerMm <= 0) {
+    chart.querySelectorAll('.near-sample').forEach((el) => {
+      el.style.fontSize = '12pt';
+    });
+    return;
+  }
+
+  chart.querySelectorAll('.near-sample').forEach((el) => {
+    const points = Number.parseFloat(el.dataset.basePt) || 10;
+    const physicalMm = points * 25.4 / 72;
+    const calibratedCssPx = physicalMm * pxPerMm;
+    el.style.fontSize = calibratedCssPx.toFixed(2) + 'px';
+    el.style.lineHeight = '1.35';
+  });
+})();
+</script>
+{% endblock %}

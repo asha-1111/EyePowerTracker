@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Eye Test | EyePowerTracker{% endblock %}
+{% block content %}
+<div class="test-shell">
+{% if phase == 'between' %}
+  <div class="test-intro-card">
+    <span class="eyebrow">MONOCULAR STEP</span>
+    <div class="test-progress"><span style="width:50%"></span></div>
+    <div class="eye-orb">OD/OS</div>
+    <h1>Testing your {{ eye }} eye</h1>
+    <p class="muted">Cover your {{ other_eye }} eye gently with your palm. Do not press on the eyelid. Keep looking steadily at the center of the screen.</p>
+    <form method="post" action="{% url 'test_next' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary btn-lg">I'm ready &#8594;</button>
+    </form>
+  </div>
+{% else %}
+  <div class="test-topline">
+    <div>
+      <span class="eyebrow">{{ eye|upper }} EYE SCREENING &middot; LINE {{ line_label }}</span>
+      <h1>{% if mode == 'snellen' %}Which letter is displayed?{% else %}Which way does the E face?{% endif %}</h1>
+    </div>
+    <span class="pill">{{ status }}</span>
+  </div>
+  <div class="test-progress"><span style="width:{{ progress_pct }}%"></span></div>
+  <div class="symbol-stage">
+    <div class="symbol-halo">
+      <img class="tumbling-symbol" src="{% url 'test_symbol' %}?t={{ trial }}" alt="Optotype symbol for visual acuity screening" width="220" height="220">
+    </div>
+    <p class="muted">{% if mode == 'snellen' %}Select the matching Sloan-set letter.{% else %}Look at the symbol and select its open direction.{% endif %}</p>
+  </div>
+  <form method="post" action="{% url 'test_answer' %}" class="direction-grid">
+    {% csrf_token %}
+    <input type="hidden" name="trial" value="{{ trial }}">
+    {% if mode == 'snellen' %}
+      {% for opt in choices %}
+        <button type="submit" name="direction" value="{{ opt }}" class="direction-btn" aria-label="Letter {{ opt }}">
+          <span>{{ opt }}</span>
+          <small>OPTOTYPE</small>
+        </button>
+      {% endfor %}
+    {% else %}
+      <button type="submit" name="direction" value="up" class="direction-btn" aria-label="Up"><span>&#8593;</span><small>UP</small></button>
+      <button type="submit" name="direction" value="left" class="direction-btn" aria-label="Left"><span>&#8592;</span><small>LEFT</small></button>
+      <button type="submit" name="direction" value="down" class="direction-btn" aria-label="Down"><span>&#8595;</span><small>DOWN</small></button>
+      <button type="submit" name="direction" value="right" class="direction-btn" aria-label="Right"><span>&#8594;</span><small>RIGHT</small></button>
+    {% endif %}
+  </form>
+  {% if mode != 'snellen' %}
+    <p class="test-footnote">Tip: You can also use your keyboard arrow keys.</p>
+    <script>
+      const keys = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+      document.addEventListener('keydown', (e) => {
+        const d = keys[e.key];
+        const b = d && document.querySelector('button[value="' + d + '"]');
+        if (b) { e.preventDefault(); b.click(); }
+      });
+    </script>
+  {% endif %}
+{% endif %}
+</div>
+{% endblock %}

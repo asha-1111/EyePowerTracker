@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Examination Instructions | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 03 / {{ session.exam_code }}</span>
+    <h1>Examination Instructions</h1>
+    <p class="muted">Prepare your room, posture, and screen environment before calibration.</p>
+  </div>
+  <a class="btn btn-outline btn-sm" href="{% url 'exam_progress' session.pk %}">Progress Overview</a>
+</section>
+
+<div class="panel instruction-panel">
+  <div class="instruction-number">01</div><div><h3>Even Room Lighting</h3><p class="muted">Sit in a bright room and angle your screen to avoid reflections or glare.</p></div>
+  <div class="instruction-number">02</div><div><h3>Display Settings</h3><p class="muted">Set browser zoom to 100%, turn screen brightness up comfortably, and disable blue-light/night filters.</p></div>
+  <div class="instruction-number">03</div><div><h3>Consistent Lenses</h3><p class="muted">Wear your usual glasses or contact lenses if you selected them in Step 1.</p></div>
+  <div class="instruction-number">04</div><div><h3>Gentle Eye Covering</h3><p class="muted">When instructed to cover an eye, cup your palm lightly over the eye without pressing on it.</p></div>
+</div>
+
+{% if setup_notes %}
+<div class="panel mt-4">{{ setup_notes|linebreaks }}</div>
+{% endif %}
+
+<form method="post" class="mt-4">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary btn-lg">Proceed to Device Calibration &#8594;</button>
+</form>
+{% endblock %}

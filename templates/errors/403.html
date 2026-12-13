@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Access Denied (403) | EyePowerTracker{% endblock %}
+{% block content %}
+<div class="test-intro-card">
+  <span class="eyebrow">ERROR 403</span>
+  <h1>Access Restricted</h1>
+  <p class="muted">You do not have permission to access this resource or patient record.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}

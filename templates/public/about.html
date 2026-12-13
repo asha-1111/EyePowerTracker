@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}About EyePowerTracker | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">ABOUT THE PLATFORM</span>
+    <h1>About EyePowerTracker</h1>
+    <p class="muted">A clinic-inspired digital vision screening and longitudinal record-tracking platform.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'exam_start' %}">Start Examination</a>
+</section>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">PURPOSE</span>
+    <h2>Structured Pre-Clinic Vision Screening</h2>
+    <p class="muted">EyePowerTracker guides users through a structured digital screening journey modeled after modern optometry clinic intake workflows—covering safety triage, screen calibration, monocular distance and near acuity, color plates, astigmatism, alignment, motility, and symptom tracking.</p>
+  </section>
+  <section class="panel">
+    <span class="eyebrow">SAFETY FIRST</span>
+    <h2>Clear Boundary With Clinical Care</h2>
+    <p class="muted">Browser-based screening is influenced by monitor resolution, brightness, color gamut, and viewing distance. EyePowerTracker never fabricates lens prescriptions or clinical diagnostics and flags urgent symptoms for immediate professional care.</p>
+  </section>
+</div>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

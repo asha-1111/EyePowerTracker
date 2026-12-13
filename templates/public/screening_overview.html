@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Screening Overview | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SCREENING MODULES</span>
+    <h1>Digital Screening Overview</h1>
+    <p class="muted">Understand what each module checks and what requires an in-person clinic visit.</p>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Module</th>
+          <th>Screening Scope</th>
+          <th>Digital Limitation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mod in modules %}
+        <tr>
+          <td><strong>{{ mod.step_order|stringformat:"02d" }}</strong></td>
+          <td><strong>{{ mod.name }}</strong></td>
+          <td>{{ mod.description }}</td>
+          <td class="muted">{{ mod.limitations }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

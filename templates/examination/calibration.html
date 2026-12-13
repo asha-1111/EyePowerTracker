@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Device Calibration | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 04 / {{ session.exam_code }}</span>
+    <h1>Device &amp; Screen Calibration</h1>
+    <p class="muted">Calibrate physical pixel density and viewing distance before visual testing.</p>
+  </div>
+  <a class="btn btn-outline btn-sm" href="{% url 'exam_progress' session.pk %}">Progress Overview</a>
+</section>
+
+{% if error %}
+  <div class="notice notice-error"><strong>Calibration Validation Failed:</strong> {{ error }}</div>
+{% endif %}
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">PHYSICAL SCREEN CALIBRATION</span>
+    <h2>Match Standard Card Width (85.6 mm)</h2>
+    <p class="muted small">Hold a standard payment or ID card horizontally against the screen and adjust the slider until the card rectangle matches its exact width.</p>
+    <div class="calibration-demo">
+      <div class="card-reference" id="referenceCard" style="width:280px">
+        <span>STANDARD CARD</span>
+        <strong>85.6 mm &times; 53.98 mm</strong>
+      </div>
+    </div>
+    <label class="field-label" for="scale">Adjust Reference Card Width (px)</label>
+    <input id="scale" type="range" min="160" max="460" value="324" class="range-control">
+    <div class="range-labels"><span>Smaller</span><span>Larger</span></div>
+    <div class="panel-soft mt-3 small">
+      <div><strong>Detected Screen:</strong> <span id="screenInfo">Detecting...</span></div>
+      <div><strong>Calculated Pixel Density:</strong> <span id="pxDisplay">{{ default_px|floatformat:2 }}</span> px/mm (~<span id="ppiDisplay">96</span> PPI)</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">VIEWING DISTANCE &amp; VALIDATION</span>
+    <h2>Set Viewing Distance</h2>
+    <p class="muted small">Measure from your eyes to the display (0.5 m to 6.0 m). Keep this distance constant.</p>
+    <div class="distance-value"><strong id="distValue">{{ default_dist|floatformat:1 }}</strong><span>metres</span></div>
+    <input id="distance" type="range" min="0.5" max="6.0" step="0.1" value="{{ default_dist }}" class="range-control">
+    <div class="range-labels"><span>0.5 m</span><span>6.0 m</span></div>
+
+    <div class="notice notice-info mt-3 small">
+      <strong>Calibration Note:</strong> Browser-based calibration is approximate and depends on OS display scaling, browser zoom, and physical screen pitch.
+    </div>
+
+    <form method="post" id="examCalForm">
+      {% csrf_token %}
+      <input type="hidden" name="px" id="px" value="{{ default_px }}">
+      <input type="hidden" name="dist" id="dist" value="{{ default_dist }}">
+      <input type="hidden" name="screen_w" id="screen_w" value="0">
+      <input type="hidden" name="screen_h" id="screen_h" value="0">
+      <input type="hidden" name="dpr" id="dpr" value="1">
+      <label class="check-row mb-3">
+        <input type="checkbox" name="cal" value="1" checked>
+        <span>I matched the reference box with a physical 85.6 mm card.</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-lg w-100">Validate &amp; Save Calibration &#8594;</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const scale = document.getElementById('scale');
+  const distance = document.getElementById('distance');
+  const initialPx = parseFloat("{{ default_px|default:'3.78' }}") || 3.78;
+  scale.value = Math.round(Math.min(460, Math.max(160, initialPx * 85.6)));
+
+  const sw = window.screen ? window.screen.width : 0;
+  const sh = window.screen ? window.screen.height : 0;
+  const dpr = window.devicePixelRatio || 1;
+  document.getElementById('screen_w').value = sw;
+  document.getElementById('screen_h').value = sh;
+  document.getElementById('dpr').value = dpr.toFixed(2);
+  document.getElementById('screenInfo').textContent = `${sw} × ${sh} CSS px (DPR ${dpr.toFixed(2)})`;
+
+  function update() {
+    const pxMm = scale.value / 85.6;
+    document.getElementById('px').value = pxMm.toFixed(2);
+    document.getElementById('pxDisplay').textContent = pxMm.toFixed(2);
+    document.getElementById('ppiDisplay').textContent = Math.round(pxMm * 25.4);
+    document.getElementById('referenceCard').style.width = scale.value + 'px';
+    document.getElementById('referenceCard').style.height = (scale.value / 1.586).toFixed(1) + 'px';
+    document.getElementById('dist').value = distance.value;
+    document.getElementById('distValue').textContent = Number(distance.value).toFixed(1);
+  }
+  scale.addEventListener('input', update);
+  distance.addEventListener('input', update);
+  update();
+})();
+</script>
+{% endblock %}

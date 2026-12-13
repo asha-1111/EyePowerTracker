@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Create Account | EyePowerTracker{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-aside">
+    <span class="eyebrow" style="color:#9bdcd5;">GET STARTED</span>
+    <h1>Structured vision tracking made simple.</h1>
+    <p>Create a patient account to save multi-module eye screenings, compare right and left eye trends, and download PDF reports.</p>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">CREATE ACCOUNT</span>
+    <h2>Join EyePowerTracker</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary w-100 mt-2">Create account</button>
+    </form>
+    <p class="auth-foot">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

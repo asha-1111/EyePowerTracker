@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Medical Disclaimer | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SAFETY &amp; CLINICAL BOUNDARIES</span>
+    <h1>Medical Disclaimer</h1>
+    <p class="muted">Important limitations of browser-based vision screening.</p>
+  </div>
+</section>
+
+<div class="notice notice-warning">
+  <strong>Not a Medical Device or Diagnosis:</strong> EyePowerTracker does not diagnose refractive errors, eye diseases, or neurological conditions, and cannot prescribe glasses or contact lenses.
+</div>
+
+<div class="panel">
+  <h2>Clinical Guidance</h2>
+  {% if disclaimer_notes %}
+    {{ disclaimer_notes|linebreaks }}
+  {% else %}
+    <p class="muted">Digital vision screening depends on accurate screen calibration, room lighting, and user adherence to viewing distance. Always consult a licensed optometrist or ophthalmologist for comprehensive ocular care.</p>
+  {% endif %}
+  {% if safety_notes %}
+    <div class="notice notice-error mt-3">{{ safety_notes|linebreaks }}</div>
+  {% endif %}
+</div>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

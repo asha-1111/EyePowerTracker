@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Report Preview | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">REPORT CENTRE</span>
+    <h1>Screening Report Preview</h1>
+    <p class="muted">Review all screening parameters before downloading your PDF report.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'report_pdf' rec.pk %}">Download PDF</a>
+</section>
+
+<article class="panel report-sheet">
+  <div class="report-brand">
+    <span class="brand-mark">EP</span>
+    <div>
+      <h2>EyePowerTracker</h2>
+      <p class="muted">Preliminary visual-acuity screening report</p>
+    </div>
+  </div>
+  <hr>
+  <div class="report-meta">
+    <div><small>ACCOUNT</small><strong>{{ request.user.get_full_name|default:request.user.username }}</strong></div>
+    <div><small>RECORD ID</small><strong>EPT-REC-{{ rec.pk }}</strong></div>
+    <div><small>SCREENING DATE</small><strong>{{ rec.created|date:"d F Y, H:i" }}</strong></div>
+  </div>
+
+  <div class="result-grid mt-4">
+    <div class="result-card"><span class="result-eye">RIGHT EYE (OD)</span><strong>{{ rec.right_label }}</strong></div>
+    <div class="result-card result-accent"><span class="result-eye">LEFT EYE (OS)</span><strong>{{ rec.left_label }}</strong></div>
+  </div>
+
+  <div class="report-meta mt-4">
+    <div><small>VIEWING DISTANCE</small><strong>{{ rec.distance_m|floatformat:2 }} metres</strong></div>
+    <div><small>PIXEL DENSITY</small><strong>{{ rec.px_per_mm|floatformat:2 }} px/mm</strong></div>
+    <div><small>CALIBRATION</small><strong>{% if rec.calibrated %}Card calibrated{% else %}Not card calibrated{% endif %}</strong></div>
+    <div><small>GLASSES WORN</small><strong>{% if rec.glasses %}Yes{% else %}No{% endif %}</strong></div>
+  </div>
+
+  {% if notes %}
+  <div class="mt-4">
+    <h3>Screening Guidance</h3>
+    {% for n in notes %}<p class="result-note">{{ n }}</p>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="notice notice-warning mt-4">
+    <strong>Important medical notice:</strong> This is an educational preliminary screening result, not a medical diagnosis. It does not measure prescription values such as SPH, CYL or Axis, and cannot replace a comprehensive eye examination by a qualified eye-care professional.
+  </div>
+</article>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

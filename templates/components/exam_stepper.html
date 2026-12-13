@@ -1,0 +1,10 @@
+{% if steps %}
+<div class="exam-stepper" role="navigation" aria-label="Examination progress steps">
+  {% for st in steps %}
+    <a href="{% url st.url_name session.pk %}" class="step-chip {% if st.current %}current{% elif st.done %}done{% endif %}">
+      <span>{{ st.order }}.</span>
+      <span>{{ st.title }}</span>
+    </a>
+  {% endfor %}
+</div>
+{% endif %}

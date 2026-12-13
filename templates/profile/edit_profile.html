@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">PATIENT ACCOUNT</span>
+    <h1>Edit Patient Profile</h1>
+    <p class="muted">Keep your vision screening preferences and lens details up to date.</p>
+  </div>
+  <a class="btn btn-outline" href="{% url 'profile' %}">Back to Profile</a>
+</section>
+
+<section class="panel" style="max-width:780px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field"><label for="{{ form.first_name.id_for_label }}">First Name</label>{{ form.first_name }}{{ form.first_name.errors }}</div>
+      <div class="field"><label for="{{ form.last_name.id_for_label }}">Last Name</label>{{ form.last_name }}{{ form.last_name.errors }}</div>
+      <div class="field"><label for="{{ form.email.id_for_label }}">Email Address</label>{{ form.email }}{{ form.email.errors }}</div>
+      <div class="field"><label for="{{ form.date_of_birth.id_for_label }}">Date of Birth (optional)</label>{{ form.date_of_birth }}{{ form.date_of_birth.errors }}</div>
+      <div class="field"><label for="{{ form.lens_type.id_for_label }}">Corrective Lens Type</label>{{ form.lens_type }}</div>
+      <div class="field"><label for="{{ form.last_eye_exam_period.id_for_label }}">Last Professional Eye Exam</label>{{ form.last_eye_exam_period }}</div>
+      <div class="field"><label for="{{ form.preferred_distance_m.id_for_label }}">Preferred Screening Distance (m)</label>{{ form.preferred_distance_m }}{{ form.preferred_distance_m.errors }}</div>
+      <div class="field" style="display:flex;align-items:center;padding-top:22px;">
+        <label style="display:flex;align-items:center;gap:10px;margin:0;">
+          {{ form.wears_corrective_lenses }}
+          <span>I routinely wear glasses or contact lenses</span>
+        </label>
+      </div>
+      <div class="field full"><label for="{{ form.previous_screening_notes.id_for_label }}">Relevant Screening Notes</label>{{ form.previous_screening_notes }}</div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Save Profile Changes</button>
+  </form>
+</section>
+{% endblock %}

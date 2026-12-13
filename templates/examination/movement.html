@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Eye Movement Screening | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 10 / {{ session.exam_code }}</span>
+    <h1>Eye Movement Screening</h1>
+    <p class="muted">Guided horizontal and vertical smooth-pursuit observation with your head held still.</p>
+  </div>
+</section>
+
+<div class="notice notice-warning">
+  <strong>Limitation:</strong> A web browser cannot objectively track eye muscles or diagnose ocular motility or cranial nerve disorders.
+</div>
+
+<div class="cards-2">
+  <section class="panel">
+    <span class="eyebrow">INTERACTIVE TRACKING TARGET</span>
+    <h2>Follow the Moving Target</h2>
+    <p class="muted small">Keep your head still and follow the teal dot smoothly with your eyes alone.</p>
+    <div class="movement-stage" id="movementStage">
+      <div class="movement-target" id="movementTarget"></div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="btnHoriz">Run Horizontal Sweep</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnVert">Run Vertical Sweep</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCenter">Center</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">TRACKING OBSERVATIONS</span>
+    <h2>Record Comfort &amp; Smoothness</h2>
+    <form method="post" class="mt-3">
+      {% csrf_token %}
+      <div class="field mb-3">
+        <label for="{{ form.horizontal_smoothness.id_for_label }}">Horizontal Movement (Left &harr; Right)</label>
+        {{ form.horizontal_smoothness }}
+      </div>
+      <div class="field mb-3">
+        <label for="{{ form.vertical_smoothness.id_for_label }}">Vertical Movement (Up &harr; Down)</label>
+        {{ form.vertical_smoothness }}
+      </div>
+      <label class="check-row mb-2">
+        {{ form.discomfort_or_pulling }}
+        <span>Felt eye strain, ache, or pulling sensation during movement</span>
+      </label>
+      <label class="check-row mb-3">
+        {{ form.double_vision_during_tracking }}
+        <span>Noticed double vision while tracking in any direction</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-lg w-100">Save Movement &amp; Continue &#8594;</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const stage = document.getElementById('movementStage');
+  const dot = document.getElementById('movementTarget');
+  let timer = null;
+
+  function center() {
+    if (timer) cancelAnimationFrame(timer);
+    dot.style.transform = 'translate(0px, 0px)';
+  }
+
+  function animate(axis) {
+    if (timer) cancelAnimationFrame(timer);
+    const start = performance.now();
+    const maxX = Math.max(80, (stage.clientWidth / 2) - 34);
+    const maxY = Math.max(45, (stage.clientHeight / 2) - 28);
+    function frame(now) {
+      const t = (now - start) / 1000;
+      const offset = Math.sin(t * 1.6);
+      if (axis === 'h') {
+        dot.style.transform = `translate(${(offset * maxX).toFixed(1)}px, 0px)`;
+      } else {
+        dot.style.transform = `translate(0px, ${(offset * maxY).toFixed(1)}px)`;
+      }
+      if (t < 8) timer = requestAnimationFrame(frame);
+      else center();
+    }
+    timer = requestAnimationFrame(frame);
+  }
+
+  document.getElementById('btnHoriz')?.addEventListener('click', () => animate('h'));
+  document.getElementById('btnVert')?.addEventListener('click', () => animate('v'));
+  document.getElementById('btnCenter')?.addEventListener('click', center);
+})();
+</script>
+{% endblock %}

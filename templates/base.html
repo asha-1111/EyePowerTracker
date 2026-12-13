@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2d">
+  <title>{% block title %}EyePowerTracker | Digital Eye Screening{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include 'components/topbar.html' %}
+
+  <div class="{% if show_portal_sidebar %}portal-shell{% else %}main-container{% endif %}">
+    {% if show_portal_sidebar %}
+      {% include 'components/sidebar.html' %}
+    {% endif %}
+    <main class="{% if show_portal_sidebar %}portal-content{% endif %}">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="notice notice-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>EyePowerTracker</strong>
+      <p class="muted small" style="margin:4px 0 0;">Clinic-inspired preliminary vision screening and longitudinal record tracking.</p>
+      <div class="footer-links">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'how_it_works' %}">How It Works</a>
+        <a href="{% url 'screening_overview' %}">Screening Overview</a>
+        <a href="{% url 'privacy' %}">Privacy Policy</a>
+        <a href="{% url 'terms' %}">Terms</a>
+        <a href="{% url 'medical_disclaimer' %}">Medical Disclaimer</a>
+        <a href="{% url 'contact' %}">Contact &amp; Help</a>
+      </div>
+    </div>
+    <p class="disclaimer">Educational digital screening platform only. Not a medical diagnosis and not a substitute for an in-person optometry or ophthalmology exam. Does not measure glasses prescription (SPH, CYL, Axis).</p>
+  </footer>
+
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

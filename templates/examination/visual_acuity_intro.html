@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Distance Visual Acuity | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 05 / {{ session.exam_code }}</span>
+    <h1>Distance Visual Acuity Test</h1>
+    <p class="muted">Calibrated at {{ cal.distance_m|floatformat:2 }} m ({{ cal.px_per_mm|floatformat:2 }} px/mm). Right eye (OD) tested first, then left eye (OS).</p>
+  </div>
+</section>
+
+{% if undrawable %}
+<div class="notice notice-warning">
+  <strong>Screen Resolution Limitation:</strong> At {{ cal.distance_m|floatformat:1 }} m, lines <strong>{{ undrawable_labels }}</strong> are smaller than the minimum drawable threshold and will not be shown.
+</div>
+{% endif %}
+
+{% if existing %}
+<div class="notice notice-success">
+  <strong>Previous Visual Acuity Recorded:</strong> Right Eye {{ existing.right_label }}, Left Eye {{ existing.left_label }} ({{ existing.get_chart_mode_display }}). You may re-run or proceed to <a href="{% url 'exam_near_vision' session.pk %}">Near Vision Test</a>.
+</div>
+{% endif %}
+
+<section class="panel" style="max-width:720px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="field mb-3">
+      <label for="chart_mode">Select Chart Format</label>
+      <select id="chart_mode" name="chart_mode">
+        <option value="tumbling_e">Tumbling E Chart (Directional orientation)</option>
+        <option value="snellen">Sloan Letter Chart (10-letter digital bitmap approximation)</option>
+      </select>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" name="glasses" value="1" {% if session.uses_glasses %}checked{% endif %}>
+      <span>I am wearing my usual prescription glasses / contact lenses for this test</span>
+    </label>
+    <p class="muted small mt-3">Visual acuity screening progression: 6/60 to 6/6 with a 3-out-of-5 pass threshold per line.</p>
+    <div class="notice notice-info mt-3">
+      <strong>If you normally need glasses to see clearly:</strong> keep your usual prescription glasses or contact lenses on and tick the box above. Do not force yourself to test without them. If you do not have your correction with you, you may skip this test and arrange an in-person eye examination.
+      <br><br><strong>Important:</strong> this is a preliminary digital screening. The 5×5 Sloan-letter display is an approximation and is not a validated clinical Snellen/Sloan chart or a glasses prescription test.
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg mt-2">Begin Monocular Acuity Screening &#8594;</button>
+  </form>
+</section>
+{% endblock %}

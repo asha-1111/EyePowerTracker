@@ -1,0 +1,70 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    # Public & Informational Pages
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('how-it-works/', views.how_it_works, name='how_it_works'),
+    path('screening-overview/', views.screening_overview, name='screening_overview'),
+    path('privacy/', views.privacy, name='privacy'),
+    path('terms/', views.terms, name='terms'),
+    path('medical-disclaimer/', views.medical_disclaimer, name='medical_disclaimer'),
+    path('contact/', views.contact, name='contact'),
+    path('privacy/delete-account/', views.delete_account, name='delete_account'),
+    path('register/', views.register, name='register'),
+
+    # Authenticated Patient Portal & Profile
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('profile/', views.profile, name='profile'),
+    path('profile/edit/', views.profile_edit, name='profile_edit'),
+    path('settings/', views.account_settings, name='account_settings'),
+    path('help/', views.help_guidance, name='help_guidance'),
+
+    # Structured Multi-Module Clinical Examination Workflow
+    path('exam/start/', views.exam_start, name='exam_start'),
+    path('exam/<int:session_id>/patient-info/', views.exam_patient_info, name='exam_patient_info'),
+    path('exam/<int:session_id>/consent-safety/', views.exam_consent_safety, name='exam_consent_safety'),
+    path('exam/<int:session_id>/instructions/', views.exam_instructions, name='exam_instructions'),
+    path('exam/<int:session_id>/calibration/', views.exam_calibration, name='exam_calibration'),
+    path('exam/<int:session_id>/progress/', views.exam_progress, name='exam_progress'),
+    path('exam/<int:session_id>/pause/', views.exam_pause, name='exam_pause'),
+    path('exam/<int:session_id>/visual-acuity/', views.exam_visual_acuity, name='exam_visual_acuity'),
+    path('exam/<int:session_id>/visual-acuity/run/', views.exam_visual_acuity_run, name='exam_visual_acuity_run'),
+    path('exam/<int:session_id>/visual-acuity/next/', views.exam_visual_acuity_next, name='exam_visual_acuity_next'),
+    path('exam/<int:session_id>/visual-acuity/answer/', views.exam_visual_acuity_answer, name='exam_visual_acuity_answer'),
+    path('exam/<int:session_id>/visual-acuity/symbol.svg', views.exam_visual_acuity_symbol, name='exam_visual_acuity_symbol'),
+    path('exam/<int:session_id>/near-vision/', views.exam_near_vision, name='exam_near_vision'),
+    path('exam/<int:session_id>/color-vision/', views.exam_color_vision, name='exam_color_vision'),
+    path('exam/<int:session_id>/color-vision/plate/<str:plate_id>.svg', views.exam_color_plate_svg, name='exam_color_plate_svg'),
+    path('exam/<int:session_id>/astigmatism/', views.exam_astigmatism, name='exam_astigmatism'),
+    path('exam/<int:session_id>/astigmatism/dial.svg', views.exam_astigmatism_svg, name='exam_astigmatism_svg'),
+    path('exam/<int:session_id>/eye-alignment/', views.exam_alignment, name='exam_alignment'),
+    path('exam/<int:session_id>/eye-movement/', views.exam_movement, name='exam_movement'),
+    path('exam/<int:session_id>/symptoms/', views.exam_symptoms, name='exam_symptoms'),
+    path('exam/<int:session_id>/results/right-eye/', views.exam_right_eye_results, name='exam_right_eye_results'),
+    path('exam/<int:session_id>/results/left-eye/', views.exam_left_eye_results, name='exam_left_eye_results'),
+    path('exam/<int:session_id>/summary/', views.exam_summary, name='exam_summary'),
+    path('exam/<int:session_id>/report/', views.exam_report_detail, name='exam_report_detail'),
+    path('exam/<int:session_id>/report/preview/', views.exam_report_preview, name='exam_report_preview'),
+    path('exam/<int:session_id>/report/pdf/', views.exam_report_pdf, name='exam_report_pdf'),
+    path('exam/<int:session_id>/delete/', views.exam_delete, name='exam_delete'),
+
+    # Legacy & Quick Visual-Acuity Routes (preserved for full compatibility)
+    path('calibrate/', views.calibrate, name='calibrate'),
+    path('test/', views.test_view, name='test'),
+    path('test/start/', views.test_start, name='test_start'),
+    path('test/run/', views.test_run, name='test_run'),
+    path('test/next/', views.test_next, name='test_next'),
+    path('test/answer/', views.test_answer, name='test_answer'),
+    path('test/symbol.svg', views.test_symbol, name='test_symbol'),
+    path('result/guest/', views.guest_result, name='guest_result'),
+    path('result/save/', views.save_guest, name='save_guest'),
+    path('result/<int:pk>/', views.result, name='result'),
+    path('history/', views.history, name='history'),
+    path('history/export/', views.export_history, name='export'),
+    path('delete/<int:pk>/', views.delete_record, name='delete'),
+    path('report/<int:pk>/', views.report_preview, name='report_preview'),
+    path('report/<int:pk>/pdf/', views.report_pdf, name='report_pdf'),
+]

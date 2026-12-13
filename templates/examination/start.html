@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Start New Examination | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">CLINICAL INTAKE</span>
+    <h1>Start New Eye Examination</h1>
+    <p class="muted">A structured 11-step digital eye screening covering calibration, acuity, color, astigmatism, alignment, movement, and symptoms.</p>
+  </div>
+</section>
+
+{% if active_sessions %}
+<section class="panel mb-4">
+  <span class="eyebrow">RESUME SESSION</span>
+  <h2>Unfinished Examinations</h2>
+  <div class="table-wrap mt-2">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Exam ID</th>
+          <th>Patient</th>
+          <th>Started</th>
+          <th>Progress</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in active_sessions %}
+        <tr>
+          <td><strong>{{ s.exam_code }}</strong></td>
+          <td>{{ s.patient_name|default:user.username }}</td>
+          <td>{{ s.started_at|date:"d M Y, H:i" }}</td>
+          <td>{{ s.progress_percent }}%</td>
+          <td><span class="badge badge-warn">{{ s.get_status_display }}</span></td>
+          <td><a class="btn btn-outline btn-sm" href="{% url 'exam_progress' s.pk %}">Resume</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <span class="eyebrow">NEW CLINICAL WORKFLOW</span>
+  <h2>Begin Guided Screening Session</h2>
+  <p class="muted">We will pre-fill your patient details from your profile ({{ user.get_full_name|default:user.username }}). You can pause and resume at any stage.</p>
+  <form method="post" data-loading="Initializing session...">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary btn-lg mt-2">Initialize New Examination &#8594;</button>
+  </form>
+</section>
+{% endblock %}

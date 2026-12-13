@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Server Error (500) | EyePowerTracker{% endblock %}
+{% block content %}
+<div class="test-intro-card">
+  <span class="eyebrow">ERROR 500</span>
+  <h1>Something Went Wrong</h1>
+  <p class="muted">An unexpected server error occurred. Your saved records remain safe. Please try again shortly.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}

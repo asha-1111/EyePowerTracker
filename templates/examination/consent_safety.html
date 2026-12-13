@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Consent &amp; Safety Screening | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 02 / {{ session.exam_code }}</span>
+    <h1>Consent &amp; Safety Screening</h1>
+    <p class="muted">Review clinical screening limitations and check for urgent ocular warning signs.</p>
+  </div>
+</section>
+
+{% if urgent_blocked %}
+<div class="notice notice-error">
+  <h2 style="color:var(--danger-fg);">Routine Digital Screening Stopped — Urgent Symptoms Flagged</h2>
+  <p>You reported one or more urgent eye symptoms. Browser-based screening is unsafe and inappropriate for acute visual or ocular symptoms. Please seek immediate in-person evaluation from an ophthalmologist, optometrist, or urgent care clinic.</p>
+  {% if safety_notes %}<p class="small">{{ safety_notes }}</p>{% endif %}
+  <div class="hero-actions mt-3">
+    <a class="btn btn-outline" href="{% url 'exam_summary' session.pk %}">View Urgent Summary</a>
+    <a class="btn btn-primary" href="{% url 'dashboard' %}">Return to Dashboard</a>
+  </div>
+</div>
+{% endif %}
+
+<section class="panel">
+  <form method="post">
+    {% csrf_token %}
+    <div class="notice notice-info">
+      <strong>Screening Purpose &amp; Limitations:</strong> This workflow provides preliminary digital vision screening. It does not diagnose eye disease, measure eye pressure, inspect the retina, or prescribe glasses (SPH/CYL/Axis). Your records remain private to your account.
+    </div>
+
+    <h3 class="mt-3">1. Urgent Warning Symptoms (Stop Screening If Present)</h3>
+    <p class="muted small">Check any symptom you are experiencing right now:</p>
+    <div class="symptom-list">
+      {% for item in urgent_list %}
+      <label class="check-row">
+        <input type="checkbox" name="urgent" value="{{ item }}">
+        <span>{{ item }}</span>
+      </label>
+      {% endfor %}
+    </div>
+
+    <h3 class="mt-4">2. Non-Urgent Pre-Screening Check</h3>
+    <p class="muted small">Optional: select any general symptoms you notice lately:</p>
+    <div class="cards-2">
+      {% for opt in routine_options %}
+      <label class="check-row">
+        <input type="checkbox" name="routine_symptoms" value="{{ opt }}">
+        <span>{{ opt }}</span>
+      </label>
+      {% endfor %}
+    </div>
+
+    <label class="consent-row mt-4">
+      <input type="checkbox" name="consent" value="1" {% if session.consent_accepted %}checked{% endif %}>
+      <span>I understand the purpose, privacy terms, and digital limitations of EyePowerTracker, and I consent to proceed with preliminary screening.</span>
+    </label>
+    {% if consent_error %}
+      <p class="field-error">Consent confirmation is required before continuing.</p>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary btn-lg mt-2">Confirm Safety &amp; Continue &#8594;</button>
+  </form>
+</section>
+{% endblock %}

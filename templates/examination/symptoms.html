@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Symptom Assessment | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 11 / {{ session.exam_code }}</span>
+    <h1>Visual Symptom Assessment</h1>
+    <p class="muted">Indicate how often you experience each visual or ocular comfort symptom.</p>
+  </div>
+</section>
+
+<section class="panel" style="max-width:860px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field"><label for="{{ form.blurred_vision.id_for_label }}">Blurred vision</label>{{ form.blurred_vision }}</div>
+      <div class="field"><label for="{{ form.headaches.id_for_label }}">Headaches</label>{{ form.headaches }}</div>
+      <div class="field"><label for="{{ form.eye_strain.id_for_label }}">Eye strain / fatigue</label>{{ form.eye_strain }}</div>
+      <div class="field"><label for="{{ form.dryness.id_for_label }}">Dry eyes / grittiness</label>{{ form.dryness }}</div>
+      <div class="field"><label for="{{ form.redness.id_for_label }}">Eye redness</label>{{ form.redness }}</div>
+      <div class="field"><label for="{{ form.double_vision.id_for_label }}">Double vision</label>{{ form.double_vision }}</div>
+      <div class="field"><label for="{{ form.light_sensitivity.id_for_label }}">Light sensitivity (photophobia)</label>{{ form.light_sensitivity }}</div>
+      <div class="field"><label for="{{ form.reading_difficulties.id_for_label }}">Reading difficulties</label>{{ form.reading_difficulties }}</div>
+      <div class="field full"><label for="{{ form.night_vision_difficulties.id_for_label }}">Night vision / glare difficulties</label>{{ form.night_vision_difficulties }}</div>
+      <div class="field full"><label for="{{ form.additional_notes.id_for_label }}">Additional symptom notes (optional)</label>{{ form.additional_notes }}</div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg mt-3">Complete &amp; Generate Examination Summary &#8594;</button>
+  </form>
+</section>
+{% endblock %}

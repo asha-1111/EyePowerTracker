@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Screening Details | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SCREENING COMPLETE</span>
+    <h1>Your screening summary</h1>
+    <p class="muted">A structured overview of your preliminary visual-acuity screening.</p>
+  </div>
+  {% if not guest %}
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="{% url 'report_preview' rec.pk %}">View Report Preview</a>
+      <a class="btn btn-primary" href="{% url 'report_pdf' rec.pk %}">Download PDF</a>
+    </div>
+  {% endif %}
+</section>
+
+{% if guest %}
+  <div class="notice notice-info">
+    This result is <strong>not saved yet</strong> to an account. <a href="{% url 'register' %}">Create an account</a> or <a href="{% url 'login' %}">sign in</a> to save it permanently.
+  </div>
+{% endif %}
+
+<div class="result-grid">
+  <article class="result-card">
+    <span class="result-eye">RIGHT EYE (OD)</span>
+    <strong>{{ rec.right_label }}</strong>
+    <small>Preliminary screening result</small>
+    <p>{{ explain_right }}</p>
+  </article>
+  <article class="result-card result-accent">
+    <span class="result-eye">LEFT EYE (OS)</span>
+    <strong>{{ rec.left_label }}</strong>
+    <small>Preliminary screening result</small>
+    <p>{{ explain_left }}</p>
+  </article>
+</div>
+
+<section class="panel mt-4">
+  <span class="eyebrow">SCREENING GUIDANCE</span>
+  <h2>{% if needs %}Consider a professional eye examination{% else %}Screening threshold met{% endif %}</h2>
+  {% for n in notes %}<p class="result-note">{{ n }}</p>{% endfor %}
+  {% for w in warnings %}<div class="notice notice-warning">{{ w }}</div>{% endfor %}
+  {% if result_notes %}{{ result_notes|linebreaks }}{% endif %}
+</section>
+
+<section class="panel mt-4">
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow">RESPONSE BREAKDOWN</span>
+      <h2>Line-by-line answers</h2>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>Right eye correct</th>
+          <th>Left eye correct</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table %}
+        <tr>
+          <td><strong>6/{{ row.den }}</strong></td>
+          <td>{% if row.right != None %}{{ row.right }}/5{% else %}—{% endif %}</td>
+          <td>{% if row.left != None %}{{ row.left }}/5{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% include 'components/not_assessed_panel.html' %}
+
+{% if guest %}
+  <form method="post" action="{% url 'save_guest' %}" class="mt-4">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Save this result to my account</button>
+  </form>
+{% else %}
+  <div class="hero-actions mt-4">
+    <a class="btn btn-primary" href="{% url 'dashboard' %}">Go to dashboard</a>
+    <a class="btn btn-outline" href="{% url 'history' %}">View history</a>
+  </div>
+{% endif %}
+
+<p class="disclaimer-band mt-4">This screening is educational and is not a diagnosis. It does not measure glasses prescription (SPH/CYL/Axis).</p>
+{% endblock %}

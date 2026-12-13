@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}EyePowerTracker | Digital Vision Screening Platform{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="live-dot"></span> DIGITAL VISION SCREENING</span>
+    <h1>A clearer view of your <span>vision health.</span></h1>
+    <p class="hero-lead">A clinic-inspired digital eye screening platform with guided calibration, separate right and left eye testing, multi-module screening checks, and longitudinal reports.</p>
+    <div class="hero-actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'exam_start' %}" class="btn btn-primary btn-lg">Start Full Examination</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline btn-lg">Open Patient Dashboard</a>
+      {% else %}
+        <a href="#screening-start" class="btn btn-primary btn-lg">Start Quick Screening</a>
+        <a href="{% url 'register' %}" class="btn btn-outline btn-lg">Create Patient Account</a>
+      {% endif %}
+    </div>
+    <div class="hero-trust">
+      <span>Guided Calibration</span>
+      <span>Separate R/L Eye Tests</span>
+      <span>Private Clinical Records</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div>
+    <div class="vision-card">
+      <div class="vision-card-top">
+        <span>CLINICAL SCREENING</span>
+        <span class="status-dot">CALIBRATED</span>
+      </div>
+      <div class="e-symbol">E</div>
+      <div class="direction-row">
+        <span>&#8592;</span><span>&#8593;</span><span>&#8595;</span><span>&#8594;</span>
+      </div>
+      <div class="visual-caption">Tumbling E &amp; Sloan-set letter screening</div>
+    </div>
+    <div class="floating-stat">
+      <span class="float-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </span>
+      <div>
+        <strong>2 Eyes</strong>
+        <small>Monocular OD / OS workflow</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip" id="how-it-works">
+  <div>
+    <span class="feature-icon">01</span>
+    <strong>Guided Calibration</strong>
+    <small>Physical card sizing &amp; distance validation</small>
+  </div>
+  <div>
+    <span class="feature-icon">02</span>
+    <strong>Multi-Module Workflow</strong>
+    <small>Acuity, near, color, astigmatism &amp; symptoms</small>
+  </div>
+  <div>
+    <span class="feature-icon">03</span>
+    <strong>Clinic-Style Reports</strong>
+    <small>History trends, CSV export &amp; PDF summaries</small>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-title">
+    <span class="eyebrow">SAFETY &amp; CONSENT TRIAGE</span>
+    <h2>Begin with a safe setup</h2>
+    <p class="muted">Please review urgent symptom warnings before starting a digital screening.</p>
+  </div>
+  <div class="panel screening-panel" id="screening-start">
+    <form method="post">
+      {% csrf_token %}
+      <div class="safety-heading">
+        <span class="safety-icon">!</span>
+        <div>
+          <h3>Urgent symptoms check</h3>
+          <p class="muted">If you currently experience any of the following symptoms, stop routine digital screening and seek urgent professional medical care.</p>
+        </div>
+      </div>
+      <div class="symptom-list">
+        {% for s in symptoms %}
+          <label class="check-row">
+            <input type="checkbox" name="urgent" value="{{ forloop.counter }}">
+            <span>{{ s }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      {% if urgent %}
+        <div class="notice notice-error">
+          <strong>Urgent Care Guidance:</strong> Please seek professional eye care or urgent medical attention rather than continuing this online screening.
+        </div>
+      {% endif %}
+      <label class="consent-row">
+        <input type="checkbox" name="consent" value="1" required>
+        <span>I understand this is an educational preliminary screening tool, not a medical diagnosis, and I agree to continue.</span>
+      </label>
+      {% if consent_error %}
+        <p class="field-error">Please confirm consent before continuing.</p>
+      {% endif %}
+      <div class="hero-actions">
+        <button type="submit" class="btn btn-primary btn-lg">Continue to Quick Calibration</button>
+        <a href="{% url 'exam_start' %}" class="btn btn-outline btn-lg">Full 11-Step Clinical Examination</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="disclaimer-band">
+  <strong>Important Clinical Distinction:</strong> EyePowerTracker provides preliminary digital vision screening only. It does not perform refraction, determine glasses power (SPH/CYL/Axis), or replace a comprehensive examination by an optometrist or ophthalmologist.
+</section>
+{% endblock %}

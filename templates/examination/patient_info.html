@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Patient Information | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 01 / {{ session.exam_code }}</span>
+    <h1>Patient Information Confirmation</h1>
+    <p class="muted">Confirm basic non-sensitive details to contextualize this screening session.</p>
+  </div>
+  <form method="post" action="{% url 'exam_pause' session.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline btn-sm">Pause &amp; Save</button>
+  </form>
+</section>
+
+<section class="panel" style="max-width:760px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field">
+        <label for="{{ form.patient_name.id_for_label }}">Patient Display Name</label>
+        {{ form.patient_name }}{{ form.patient_name.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.age.id_for_label }}">Age (optional, 3–120)</label>
+        {{ form.age }}{{ form.age.errors }}
+      </div>
+      <div class="field full">
+        <label class="check-row">
+          {{ form.uses_glasses }}
+          <span>I currently wear eyeglasses or contact lenses for daily vision.</span>
+        </label>
+      </div>
+      <div class="field full">
+        <label for="{{ form.previous_screening_info.id_for_label }}">Previous Vision Screening Information</label>
+        {{ form.previous_screening_info }}{{ form.previous_screening_info.errors }}
+      </div>
+      <div class="field full">
+        <label for="{{ form.relevant_history.id_for_label }}">Relevant Vision History</label>
+        {{ form.relevant_history }}{{ form.relevant_history.errors }}
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg mt-3">Confirm &amp; Continue to Safety Check &#8594;</button>
+  </form>
+</section>
+{% endblock %}

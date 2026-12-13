@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Color Vision Screening | EyePowerTracker{% endblock %}
+{% block content %}
+{% include 'components/exam_stepper.html' %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">STEP 07 / {{ session.exam_code }}</span>
+    <h1>Color Vision Screening</h1>
+    <p class="muted">Original pseudoisochromatic dot-mosaic screening plates presented in randomized order.</p>
+  </div>
+</section>
+
+<div class="notice notice-warning">
+  <strong>Digital Color Reproduction Limitation:</strong> Monitor color gamut, brightness, and night-light/blue-light filters alter hues. This screening does not diagnose color vision deficiency; missed plates should be verified with standardized clinical plates.
+</div>
+
+{% if error %}
+  <div class="notice notice-error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <div class="plate-grid">
+    {% for plate in plates %}
+    <article class="plate-card">
+      <span class="eyebrow">PLATE {{ forloop.counter }} OF {{ plates|length }}</span>
+      <img src="{% url 'exam_color_plate_svg' session.pk plate.id %}" alt="Color vision screening plate {{ forloop.counter }}" width="210" height="210">
+      <div class="field">
+        <label for="id_plate_{{ plate.id }}">Number seen (leave blank if none)</label>
+        <input id="id_plate_{{ plate.id }}" type="text" name="plate_{{ plate.id }}" maxlength="2" inputmode="numeric" placeholder="Enter digit">
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary btn-lg">Submit Color Plates &amp; Continue &#8594;</button>
+  </div>
+</form>
+{% endblock %}

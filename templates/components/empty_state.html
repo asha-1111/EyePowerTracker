@@ -1,0 +1,13 @@
+<div class="empty-state">
+  <div class="empty-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </div>
+  <h3>{{ empty_title|default:"No records yet" }}</h3>
+  <p class="muted">{{ empty_text|default:"Your saved screening records will appear here." }}</p>
+  {% if empty_url %}
+    <a class="btn btn-primary mt-2" href="{{ empty_url }}">{{ empty_cta|default:"Start New Examination" }}</a>
+  {% endif %}
+</div>

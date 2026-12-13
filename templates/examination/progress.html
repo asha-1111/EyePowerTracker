@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Examination Progress | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SESSION {{ session.exam_code }}</span>
+    <h1>Examination Progress</h1>
+    <p class="muted">Track completed screening modules, pause, or jump to your next step.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{% url next_step.url_name session.pk %}">Continue: {{ next_step.title }}</a>
+    <form method="post" action="{% url 'exam_pause' session.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline">Pause &amp; Save</button>
+    </form>
+  </div>
+</section>
+
+<section class="panel mb-4">
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow">OVERALL COMPLETION</span>
+      <h2>{{ session.progress_percent }}% Completed</h2>
+    </div>
+    <span class="badge {% if session.status == 'completed' %}badge-good{% elif session.status == 'urgent_stopped' %}badge-danger{% else %}badge-info{% endif %}">
+      {{ session.get_status_display }}
+    </span>
+  </div>
+  <div class="test-progress"><span style="width:{{ session.progress_percent }}%"></span></div>
+</section>
+
+<div class="cards-3">
+  {% for st in steps %}
+  <article class="panel">
+    <span class="eyebrow">STEP {{ st.order|stringformat:"02d" }}</span>
+    <h3>{{ st.title }}</h3>
+    <p class="mt-2">
+      {% if st.done %}
+        <span class="badge badge-good">Completed</span>
+      {% elif st.current %}
+        <span class="badge badge-info">Current Step</span>
+      {% else %}
+        <span class="badge">Pending</span>
+      {% endif %}
+    </p>
+    <a class="btn btn-outline btn-sm mt-2" href="{% url st.url_name session.pk %}">
+      {% if st.done %}Review / Redo{% else %}Open Step{% endif %}
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

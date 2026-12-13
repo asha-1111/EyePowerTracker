@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}PDF Report Preview | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">REPORT CENTRE</span>
+    <h1>PDF Report Preview</h1>
+    <p class="muted">Inspect the compiled screening summary before downloading your PDF document.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-outline" href="{% url 'exam_report_detail' session.pk %}">Back to Report</a>
+    <a class="btn btn-primary" href="{% url 'exam_report_pdf' session.pk %}">Download PDF</a>
+  </div>
+</section>
+
+<article class="panel report-sheet">
+  <div class="report-brand">
+    <span class="brand-mark">EP</span>
+    <div>
+      <h2>EyePowerTracker</h2>
+      <p class="muted">Comprehensive Digital Vision Screening Report</p>
+    </div>
+  </div>
+  <hr>
+  <div class="report-meta">
+    <div><small>PATIENT</small><strong>{{ session.patient_name|default:user.username }}</strong></div>
+    <div><small>EXAM ID</small><strong>{{ session.exam_code }}</strong></div>
+    <div><small>REPORT NUMBER</small><strong>{{ report.report_number }}</strong></div>
+    <div><small>DATE</small><strong>{{ session.started_at|date:"d F Y, H:i" }}</strong></div>
+  </div>
+
+  <div class="result-grid mt-4">
+    <div class="result-card"><span class="result-eye">RIGHT EYE (OD)</span><strong>{% if va %}{{ va.right_label }}{% else %}Not assessed{% endif %}</strong></div>
+    <div class="result-card result-accent"><span class="result-eye">LEFT EYE (OS)</span><strong>{% if va %}{{ va.left_label }}{% else %}Not assessed{% endif %}</strong></div>
+  </div>
+
+  <div class="mt-4">
+    <h3>Completed Modules &amp; Observations</h3>
+    <ul style="padding-left:18px;line-height:1.75;color:var(--ink-soft);">
+      <li><strong>Calibration:</strong> {% if calibration %}{{ calibration.get_calibration_status_display }} ({{ calibration.distance_m|floatformat:2 }} m, {{ calibration.px_per_mm|floatformat:2 }} px/mm){% else %}Not assessed{% endif %}</li>
+      <li><strong>Near Vision:</strong> {% if near %}R: {{ near.right_eye_level }}, L: {{ near.left_eye_level }} @ {{ near.viewing_distance_cm }} cm{% else %}Not assessed{% endif %}</li>
+      <li><strong>Color Vision:</strong> {% if color %}{{ color.correct_count }}/{{ color.total_plates }} plates identified{% else %}Not assessed{% endif %}</li>
+      <li><strong>Astigmatism Fan:</strong> {% if astig %}{{ astig.summary_text }}{% else %}Not assessed{% endif %}</li>
+      <li><strong>Eye Alignment:</strong> {% if alignment %}{{ alignment.summary_text }}{% else %}Not assessed{% endif %}</li>
+      <li><strong>Eye Movement:</strong> {% if movement %}{{ movement.summary_text }}{% else %}Not assessed{% endif %}</li>
+      <li><strong>Symptoms:</strong> {% if symptoms %}{{ symptoms.summary_text }}{% else %}Not assessed{% endif %}</li>
+    </ul>
+  </div>
+
+  <div class="notice notice-warning mt-4">
+    <strong>Medical Disclaimer:</strong> Educational preliminary screening report only. Not a medical diagnosis; does not measure glasses prescription (SPH, CYL, Axis), eye pressure, or retinal status.
+  </div>
+</article>
+
+{% include 'components/not_assessed_panel.html' %}
+{% endblock %}

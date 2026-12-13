@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}How It Works | EyePowerTracker{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">CLINICAL WORKFLOW</span>
+    <h1>How EyePowerTracker Works</h1>
+    <p class="muted">A step-by-step guided screening experience from intake to downloadable clinical summary.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'exam_start' %}">Begin Examination</a>
+</section>
+
+<div class="cards-3">
+  {% for mod in modules %}
+  <article class="panel">
+    <span class="eyebrow">STEP {{ mod.step_order|stringformat:"02d" }}</span>
+    <h3>{{ mod.name }}</h3>
+    <p class="muted small">{{ mod.description }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

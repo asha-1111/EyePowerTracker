@@ -1,0 +1,28 @@
+<section class="panel mt-4">
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow">CLINICAL LIMITATIONS</span>
+      <h2>Assessments Not Performed Digitally</h2>
+    </div>
+    <span class="badge badge-warn">In-person equipment required</span>
+  </div>
+  <p class="muted small">EyePowerTracker never fabricates clinical measurements or glasses prescriptions. The following assessments require an in-person examination with an optometrist or ophthalmologist:</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Clinical Examination</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in not_assessed %}
+        <tr>
+          <td><strong>{{ item.name }}</strong></td>
+          <td><span class="badge badge-info">{{ item.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

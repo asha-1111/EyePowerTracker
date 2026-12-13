@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Bad Request (400) | EyePowerTracker{% endblock %}
+{% block content %}
+<div class="test-intro-card">
+  <span class="eyebrow">ERROR 400</span>
+  <h1>Invalid Request</h1>
+  <p class="muted">The submitted request could not be processed. Please check your input and try again.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}
